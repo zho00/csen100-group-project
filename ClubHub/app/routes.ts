@@ -10,4 +10,5 @@ import {
     index("./routes/home.tsx"),
     route("login", "./routes/login.tsx"),
     route("signup", "./routes/signup.tsx"),
+    route("admin", "./routes/admin.tsx"),
   ] satisfies RouteConfig;
