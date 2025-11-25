@@ -1,20 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import type { Interest } from "./data";
 import { initialData } from "./data";
 
 
 const Admin: React.FC = () => {
-  const [data, setData] = useState<Interest[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch("http://localhost:4000/data")
-      .then(res => res.json())
-      .then(d => { 
-        setData(d); 
-        setLoading(false);
-      });
-  }, []);
+  const [data, setData] = useState<Interest[]>(initialData);
 
   // Input states
   const [newInterestName, setNewInterestName] = useState("");
