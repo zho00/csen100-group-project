@@ -1,59 +1,23 @@
-
 import { Link } from "react-router";
+import "./styles.css";
 
 export default function Welcome() {
   return (
-    <div style={styles.container}>
-      <h1 style={styles.title}>Welcome to ClubHub</h1>
+    <div className="container">
+      <div className="banner">
+        <img src='/logo.png' alt="ClubHub Logo" className="logo" />
+        <h1 className="title">Welcome to ClubHub</h1>
+      </div>
 
-      <div style={styles.buttonContainer}>
-        <Link to="/login" style={{ ...styles.button, ...styles.loginButton }}>
+      <div className="button-container">
+        <Link to="/login" className="button login-button">
           Login
         </Link>
 
-        <Link to="/signup" style={{ ...styles.button, ...styles.signupButton }}>
+        <Link to="/signup" className="button signup-button">
           Sign Up
         </Link>
       </div>
     </div>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  container: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    minHeight: "100vh",
-    background: "#f7f7f7",
-  },
-  title: {
-    fontSize: "2rem",
-    marginBottom: "30px",
-    color: "#333",
-  },
-  buttonContainer: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "15px",
-    width: "200px",
-  },
-  button: {
-    textAlign: "center",
-    padding: "12px",
-    borderRadius: "8px",
-    textDecoration: "none",
-    fontSize: "1.1rem",
-    fontWeight: 600,
-    cursor: "pointer",
-  },
-  loginButton: {
-    backgroundColor: "#007bff",
-    color: "white",
-  },
-  signupButton: {
-    backgroundColor: "#28a745",
-    color: "white",
-  },
-};
