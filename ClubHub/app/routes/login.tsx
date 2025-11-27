@@ -28,7 +28,7 @@ export default function Login() {
     if (user.username === "admin") {
       navigate("/admin"); // Redirect to admin page
     } else {
-      navigate("/dashboard"); // Redirect to normal user page (create this route)
+      navigate("/foryou"); // Redirect to normal user page (create this route)
     }
   };
 

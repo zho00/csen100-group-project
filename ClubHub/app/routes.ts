@@ -11,4 +11,7 @@ import {
     route("login", "./routes/login.tsx"),
     route("signup", "./routes/signup.tsx"),
     route("data", "./routes/data.tsx"),
+    route("foryou", "./routes/ForYouPage.tsx"),
+    route("clubs", "./routes/ClubsPage.tsx"),
+    route("events", "./routes/EventsPage.tsx"),
   ] satisfies RouteConfig;
