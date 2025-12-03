@@ -1,6 +1,5 @@
 // ForYouPage.tsx
-import React from "react";
-import Layout from "./Layout";
+import { Link, useLocation } from "react-router";
 
 export default function ForYouPage() {
   const yourEvents = [
@@ -19,6 +18,8 @@ export default function ForYouPage() {
     // Similar
   ];
 
+  const location = useLocation();
+
   const renderEventCard = (e) => (
     <div className="card" key={e.name}>
       <div className="card-text">
@@ -32,7 +33,18 @@ export default function ForYouPage() {
   );
 
   return (
-    <Layout title="For You">
+    <>
+      <header className="fixed-header">
+        <Link to="/foryou" className="logo">ClubHub</Link>
+        <nav className="nav">
+          <Link to="/foryou" className={location.pathname === "/foryou" ? "active" : ""}>For You</Link>
+          <Link to="/events" className={location.pathname === "/events" ? "active" : ""}>Events</Link>
+          <Link to="/clubs" className={location.pathname === "/clubs" ? "active" : ""}>Clubs</Link>
+          <button onClick={() => { localStorage.clear(); window.location.href = "/"; }} className="logout">
+            Logout
+          </button>
+        </nav>
+      </header>
       <section id="yourevents">
         <h2 className="section-title">Your Events</h2>
         {yourEvents.map(renderEventCard)}
@@ -41,6 +53,6 @@ export default function ForYouPage() {
         <h2 className="section-title">Recommended Events</h2>
         {recommendedEvents.map(renderEventCard)}
       </section>
-    </Layout>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 // login.tsx
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router";
 import { useState } from "react";
-
+import { useNavigate } from "react-router";
 // Simple data structure to store users
 const users = [
   { username: "admin", password: "admin123" },

@@ -1,5 +1,5 @@
 // home.tsx
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 // Assume global.css is imported in app root or here if needed
 // import "./global.css"; // If not global
 

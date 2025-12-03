@@ -1,7 +1,7 @@
 // signup.tsx
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // Add for redirect
+import { useNavigate } from "react-router";
 
 export default function Signup() {
   const navigate = useNavigate();

@@ -1,6 +1,5 @@
 // EventsPage.tsx
-import React from "react";
-import Layout from "./Layout"; // Updated path if needed
+import { Link, useLocation } from "react-router";
 
 export default function EventsPage() {
   const upcomingEvents = [
@@ -17,6 +16,8 @@ export default function EventsPage() {
   const anticipatingEvents = [
     // ... 
   ];
+  
+  const location = useLocation();
 
   const renderEventCard = (e) => (
     <div className="card" key={e.name}>
@@ -31,7 +32,18 @@ export default function EventsPage() {
   );
 
   return (
-    <Layout title="Events">
+    <>
+      <header className="fixed-header">
+        <Link to="/foryou" className="logo">ClubHub</Link>
+        <nav className="nav">
+          <Link to="/foryou" className={location.pathname === "/foryou" ? "active" : ""}>For You</Link>
+          <Link to="/events" className={location.pathname === "/events" ? "active" : ""}>Events</Link>
+          <Link to="/clubs" className={location.pathname === "/clubs" ? "active" : ""}>Clubs</Link>
+          <button onClick={() => { localStorage.clear(); window.location.href = "/"; }} className="logout">
+            Logout
+          </button>
+        </nav>
+      </header>
       <section id="upcoming" className="section">
         <h2 className="section-title">Upcoming</h2>
         {upcomingEvents.map(renderEventCard)}
@@ -40,6 +52,6 @@ export default function EventsPage() {
         <h2 className="section-title">Anticipating</h2>
         {anticipatingEvents.map(renderEventCard)}
       </section>
-    </Layout>
+    </>
   );
 }

@@ -1,6 +1,5 @@
 // ClubsPage.tsx
-import React from "react";
-import Layout from "./Layout";
+import { Link, useLocation } from "react-router";
 
 export default function ClubsPage() {
   const yourClubs = [
@@ -17,6 +16,8 @@ export default function ClubsPage() {
     // Similar or different mock data
   ];
 
+  const location = useLocation();
+
   const renderClubCard = (club) => (
     <div className="card" key={club.name}>
       <div className="card-text">
@@ -32,7 +33,18 @@ export default function ClubsPage() {
   );
 
   return (
-    <Layout title="Clubs">
+    <>
+      <header className="fixed-header">
+        <Link to="/foryou" className="logo">ClubHub</Link>
+        <nav className="nav">
+          <Link to="/foryou" className={location.pathname === "/foryou" ? "active" : ""}>For You</Link>
+          <Link to="/events" className={location.pathname === "/events" ? "active" : ""}>Events</Link>
+          <Link to="/clubs" className={location.pathname === "/clubs" ? "active" : ""}>Clubs</Link>
+          <button onClick={() => { localStorage.clear(); window.location.href = "/"; }} className="logout">
+            Logout
+          </button>
+        </nav>
+      </header>
       <section id="yourclubs">
         <h2 className="section-title">Your Clubs</h2>
         {yourClubs.map(renderClubCard)}
@@ -41,6 +53,6 @@ export default function ClubsPage() {
         <h2 className="section-title">Recommended Clubs</h2>
         {recommendedClubs.map(renderClubCard)}
       </section>
-    </Layout>
+    </>
   );
 }
