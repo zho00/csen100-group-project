@@ -1,41 +1,125 @@
+import { useState } from "react";
 import React from "react";
-import Layout from "../routes/Layout";
+import "../routes/global.css";
 
-export default function ForYouPage() {
-  const yourClubs = [
-    { name: "Robotics Club", meetup: "Fridays 4-6pm", img: "/placeholder1.jpg" },
-    { name: "International Club", meetup: "Tuesdays 5-7pm", img: "/placeholder2.jpg" },
-  ];
+type SectionTitleProps = {
+  label: string;
+};
 
-  const recommendedClubs = [
-    { name: "Fine Arts Club", meetup: "Wednesdays 3-5pm", img: "/placeholder3.jpg" },
-    { name: "Business Society", meetup: "Mondays 4-6pm", img: "/placeholder4.jpg" },
-  ];
+function SectionTitle({ label }: SectionTitleProps) {
+  return <h2 className="section-title">{label}</h2>;
+}
 
-  const renderClubCard = (club: any, showJoin: boolean = true) => (
-    <div className="card-custom" key={club.name}>
-      <div className="card-text-area">
-        <h3 className="card-title">{club.name}</h3>
-        <span className="card-top-right">{club.meetup}</span>
-        {showJoin && <span className="join-link">Interested in joining this club?</span>}
-      </div>
-      <div className="card-img-area">
-        <img src={club.img} alt={club.name} />
-      </div>
-    </div>
+type EventItem = {
+  title: string;
+  location: string;
+  date_time: string;
+  information: string[];
+};
+
+type EventCardProps = {
+  item: EventItem;
+};
+
+function EventCard({ item }: EventCardProps) {
+  return (
+    <article className="Event-card">
+      <header>
+        <h3>{item.title}</h3>
+        <span>{item.date_time}</span>
+      </header>
+      <p className="Event-place">{item.location}</p>
+      <ul>
+        {item.information.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+    </article>
   );
+}
+
+type InterestsProps = {
+  items: string[];
+};
+
+function Interests({ items }: InterestsProps) {
+  return (
+    <ul className="interests">
+      {items.map((interest) => (
+        <li key={interest}>{interest}</li>
+      ))}
+    </ul>
+  );
+}
+
+export default function ForYou() {
+  const [isDark, setIsDark] = useState(false);
+
+  const event: EventItem[] = [
+    {
+      title: "Computer Science Student",
+      location: "AUB Mediterraneo",
+      date_time: "2024 – Present",
+      information: [
+        "4.0 GPA : Two-time Dean's Honor list awardee",
+        "Built 4+ front-end mini projects",
+      ],
+    },
+    {
+      title: "Computer Science Student",
+      location: "AUB Mediterraneo",
+      date_time: "2024 – Present",
+      information: [
+        "4.0 GPA : Two-time Dean's Honor list awardee",
+        "Built 4+ front-end mini projects",
+      ],
+    },
+  ];
+
+  const interests = ["React", "HTML", "CSS", "Git", "GitHub", "Java", "JavaScript", "Python", "C++"];
 
   return (
-    <Layout title="For You">
-      <section id="yourclubs">
-        <h2 className="title is-4">Your Clubs</h2>
-        {yourClubs.map((c) => renderClubCard(c, false))}
+    <main className={`resume-layout ${isDark ? "theme-dark" : ""}`}>
+      <header className="resume-header">
+        <div>
+          <p className="eyebrow">Based in Pafos, Cyprus</p>
+          <h1>Zeina Obeid</h1>
+          <p className="tagline">Computer Science and Engineering Student</p>
+        </div>
+        <button className="theme-toggle" onClick={() => setIsDark(!isDark)}>
+          {isDark ? "Switch to light" : "Switch to dark"}
+        </button>
+      </header>
+
+      <section>
+        <SectionTitle label="Summary" />
+        <p>
+          Interested in learning how the digital and physical world intersect
+          by exploring different aspects of computer science and computer engineering.
+        </p>
       </section>
 
-      <section id="recommended" style={{ marginTop: "2rem" }}>
-        <h2 className="title is-4">Recommended</h2>
-        {recommendedClubs.map((c) => renderClubCard(c, true))}
+      <section>
+        <SectionTitle label="Events" />
+        {event.map((item) => (
+          <EventCard key={item.title} item={item} />
+        ))}
       </section>
-    </Layout>
+
+      <section>
+        <SectionTitle label="Interests" />
+        <Interests items={interests} />
+      </section>
+
+      <section className="contact-panel">
+        <SectionTitle label="Contact" />
+        <p>
+          Email: <a href="mailto:zho00@aubmed.ac.cy">zho00@aubmed.ac.cy</a>
+        </p>
+        <p>
+          LinkedIn: <a href="https://linkedin.com/in/zeina-obeid">linkedin.com/in/...</a>
+        </p>
+      </section>
+    </main>
   );
 }
