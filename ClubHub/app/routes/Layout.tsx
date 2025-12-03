@@ -1,6 +1,7 @@
 import React from "react";
 import Sidebar from "./Sidebar";
-import "./global.css";
+import "C:/Users/msptw/Desktop/Projects/csen100-group-project/ClubHub/app/routes/global.css";
+
 
 interface LayoutProps {
   title?: string;
@@ -9,15 +10,11 @@ interface LayoutProps {
 
 export default function Layout({ title, children }: LayoutProps) {
   return (
-    <div className="page-container">
+    <div>
       <Sidebar />
-
-      {/* Top Header */}
       <header className="header">
         <h1 className="title">{title}</h1>
       </header>
-
-      {/* Main page content */}
       <main className="content">{children}</main>
     </div>
   );

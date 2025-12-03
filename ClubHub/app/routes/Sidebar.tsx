@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import "./global.css";
+import "C:/Users/msptw/Desktop/Projects/csen100-group-project/ClubHub/app/routes/global.css";
+
 
 export default function Sidebar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-
   const page = location.pathname.replace("/", "");
 
-  const submenus: Record<string, { text: string; id: string }[]> = {
+  const submenus = {
     events: [
       { text: "Upcoming", id: "upcoming" },
       { text: "Anticipating", id: "anticipating" },
@@ -23,85 +23,32 @@ export default function Sidebar() {
     ],
   };
 
-  const handleSubmenuClick = (id: string) => {
+  const scrollTo = (id: string) => {
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <>
-      <div className="menu-button" onClick={() => setOpen(!open)}>
-        ☰
-      </div>
-
+      <div className="menu-button" onClick={() => setOpen(!open)}>☰</div>
       <aside className={`sidebar ${open ? "open" : ""}`}>
         <nav>
-          {/* EVENTS */}
-          <div className="sidebar-item">
-            <Link to="/events" className={page === "events" ? "active" : ""}>
-              Events
-            </Link>
-
-            {page === "events" && (
-              <div className="submenu fade-in">
-                {submenus.events.map(({ text, id }) => (
-                  <span
-                    key={id}
-                    onClick={() => handleSubmenuClick(id)}
-                    className={
-                      window.location.hash === `#${id}`
-                        ? "submenu-active"
-                        : ""
-                    }
-                  >
-                    {text}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* FOR YOU */}
-          <div className="sidebar-item">
-            <Link to="/foryou" className={page === "foryou" ? "active" : ""}>
-              For You
-            </Link>
-
-            {page === "foryou" && (
-              <div className="submenu fade-in">
-                {submenus.foryou.map(({ text, id }) => (
-                  <span
-                    key={id}
-                    onClick={() => handleSubmenuClick(id)}
-                  >
-                    {text}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* CLUBS */}
-          <div className="sidebar-item">
-            <Link to="/clubs" className={page === "clubs" ? "active" : ""}>
-              Clubs
-            </Link>
-
-            {page === "clubs" && (
-              <div className="submenu fade-in">
-                {submenus.clubs.map(({ text, id }) => (
-                  <span
-                    key={id}
-                    onClick={() => handleSubmenuClick(id)}
-                  >
-                    {text}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
+          {["events","foryou","clubs"].map((key) => (
+            <div className="sidebar-item" key={key}>
+              <Link to={`/${key}`} className={page === key ? "active" : ""}>
+                {key.charAt(0).toUpperCase() + key.slice(1)}
+              </Link>
+              {page === key && (
+                <div className="submenu">
+                  {submenus[key].map((item) => (
+                    <span key={item.id} onClick={() => scrollTo(item.id)}>
+                      {item.text}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
         </nav>
       </aside>
     </>

@@ -1,90 +1,186 @@
-/* ===== SIDEBAR ANIMATION ===== */
+/* BASE IMPORTS & TYPOGRAPHY */
+@import "https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css";
+
+:root {
+  --primary: #880037;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(136,0,55,0.15);
+}
+
+/* BODY + BACKGROUND */
+body {
+  margin: 0;
+  font-family: "Proxima Nova", sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #fdf6f7 0%, #ffeef0 35%, #ffe0e5 60%, #fdf6f7 120%);
+  color: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+
+/* HEADER */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  background: var(--primary);
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.header .title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* CONTENT BELOW HEADER */
+.content {
+  margin-top: 90px;
+  padding: 2rem;
+  max-width: 1000px;
+  width: 95%;
+}
+
+/* SIDEBAR */
+.menu-button {
+  position: fixed;
+  top: 22px;
+  left: 18px;
+  font-size: 2rem;
+  color: white;
+  z-index: 25;
+  cursor: pointer;
+}
+
 .sidebar {
-    position: fixed;
-    top: 0;
-    left: -240px;
-    width: 240px;
-    height: 100vh;
-    background: #ececec;
-    padding-top: 80px;
-    transition: left 0.35s cubic-bezier(.25, .8, .25, 1);
-    box-shadow: 2px 0 8px rgba(0,0,0,0.15);
-    z-index: 15;
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100%;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(20px);
+  padding-top: 90px;
+  transition: left 0.35s ease;
+  border-right: 1px solid var(--card-border);
+  z-index: 15;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar-item {
+  padding: 12px 24px;
+}
+
+.sidebar-item > a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #222;
+}
+
+.sidebar-item > a.active {
+  color: var(--primary);
+}
+
+.submenu {
+  margin-left: 16px;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.submenu span {
+  cursor: pointer;
+  font-size: 1rem;
+  color: #444;
+}
+
+.submenu span:hover {
+  color: var(--primary);
+}
+
+/* CARD STYLE (FROSTED GLASS) */
+.card-custom {
+  display: flex;
+  gap: 1rem;
+  border-radius: 24px;
+  padding: 1.5rem;
+  margin-bottom: 1.6rem;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.card-text-area {
+  flex: 2;
+}
+
+.card-img-area {
+  flex: 1;
+}
+
+.card-img-area img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.card-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.card-subtitle {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+.card-top-right {
+  float: right;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.join-link {
+  float: right;
+  margin-top: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.join-link:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .content {
+    padding: 1rem;
   }
-  
-  .sidebar.open {
-    left: 0;
-  }
-  
-  /* Fade + slide for submenu items */
-  .fade-in {
-    animation: fadeSlideIn 0.35s ease forwards;
-  }
-  
-  @keyframes fadeSlideIn {
-    0% {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  /* ===== SIDEBAR LINKS ===== */
-  .sidebar-item > a {
-    color: #333;
-    text-decoration: none;
-    font-size: 1.4rem;
-  }
-  
-  .sidebar-item > a.active {
-    font-weight: bold;
-    color: #880037;
-  }
-  
-  /* ===== SUBMENU ===== */
-  .submenu {
-    display: flex;
+  .card-custom {
     flex-direction: column;
-    margin-left: 15px;
-    margin-top: 6px;
-    gap: 6px;
   }
-  
-  .submenu span {
-    font-size: 1.05rem;
-    color: #555;
-    cursor: pointer;
-    padding-left: 5px;
-    transition: color 0.2s ease, padding-left 0.2s ease;
+  .card-img-area img {
+    height: 200px;
   }
-  
-  .submenu span:hover {
-    color: #880037;
-    padding-left: 10px;
+  .sidebar {
+    width: 220px;
   }
-  
-  /* Active submenu item */
-  .submenu-active {
-    color: #880037 !important;
-    font-weight: bold;
-    text-decoration: underline;
-  }
-  
-  /* ===== DESKTOP ===== */
-  @media (min-width: 900px) {
-    .sidebar {
-      left: 0;
-    }
-  
-    .menu-button {
-      display: none;
-    }
-  
-    .content {
-      margin-left: 240px;
-    }
-  }
-  
+}
