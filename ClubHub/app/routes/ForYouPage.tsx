@@ -1,125 +1,124 @@
-import { useState } from "react";
-import React from "react";
-import "../routes/global.css";
+// ForYouPage.tsx
+import React, { useState } from "react";
+import { Link, useLocation } from "react-router";
 
-type SectionTitleProps = {
-  label: string;
-};
-
-function SectionTitle({ label }: SectionTitleProps) {
-  return <h2 className="section-title">{label}</h2>;
-}
-
-type EventItem = {
-  title: string;
-  location: string;
-  date_time: string;
-  information: string[];
-};
-
-type EventCardProps = {
-  item: EventItem;
-};
-
-function EventCard({ item }: EventCardProps) {
-  return (
-    <article className="Event-card">
-      <header>
-        <h3>{item.title}</h3>
-        <span>{item.date_time}</span>
-      </header>
-      <p className="Event-place">{item.location}</p>
-      <ul>
-        {item.information.map((point) => (
-          <li key={point}>{point}</li>
-        ))}
-      </ul>
-    </article>
-  );
-}
-
-type InterestsProps = {
-  items: string[];
-};
-
-function Interests({ items }: InterestsProps) {
-  return (
-    <ul className="interests">
-      {items.map((interest) => (
-        <li key={interest}>{interest}</li>
-      ))}
-    </ul>
-  );
-}
-
-export default function ForYou() {
-  const [isDark, setIsDark] = useState(false);
-
-  const event: EventItem[] = [
+export default function ForYouPage() {
+  const yourEvents = [
+    // Similar to upcomingEvents
     {
-      title: "Computer Science Student",
-      location: "AUB Mediterraneo",
-      date_time: "2024 – Present",
-      information: [
-        "4.0 GPA : Two-time Dean's Honor list awardee",
-        "Built 4+ front-end mini projects",
-      ],
+      name: "Your Event 1",
+      club: "Club A",
+      date: "Date",
+      description: "Desc",
+      img: "/placeholder.jpg",
     },
-    {
-      title: "Computer Science Student",
-      location: "AUB Mediterraneo",
-      date_time: "2024 – Present",
-      information: [
-        "4.0 GPA : Two-time Dean's Honor list awardee",
-        "Built 4+ front-end mini projects",
-      ],
-    },
+    // Add more mock
   ];
 
-  const interests = ["React", "HTML", "CSS", "Git", "GitHub", "Java", "JavaScript", "Python", "C++"];
+  const recommendedEvents = [
+    // Similar
+  ];
+
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const closeMobile = () => setMobileOpen(false);
+
+  const renderEventCard = (e) => (
+    <div className="card" key={e.name}>
+      <div className="card-text">
+        <h3 className="card-title">{e.name}</h3>
+        <p className="card-subtitle">{e.club} - {e.date}</p>
+        <p>{e.description}</p>
+        <button className="button">RSVP</button>
+      </div>
+      <img src={e.img} alt={e.name} className="card-img" />
+    </div>
+  );
 
   return (
-    <main className={`resume-layout ${isDark ? "theme-dark" : ""}`}>
-      <header className="resume-header">
-        <div>
-          <p className="eyebrow">Based in Pafos, Cyprus</p>
-          <h1>Zeina Obeid</h1>
-          <p className="tagline">Computer Science and Engineering Student</p>
-        </div>
-        <button className="theme-toggle" onClick={() => setIsDark(!isDark)}>
-          {isDark ? "Switch to light" : "Switch to dark"}
+    <>
+      {/* ======= FIXED HEADER WITH DROPDOWNS ======= */}
+      <header className="fixed-header">
+        <Link to="/foryou" className="logo" onClick={closeMobile}>
+          ClubHub
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav className="desktop-nav">
+          {/* For You */}
+          <div className="dropdown">
+            <Link to="/foryou" className={location.pathname.startsWith("/foryou") ? "active" : ""}>
+              For You
+            </Link>
+            <div className="dropdown-menu">
+              <Link to="/foryou#yourevents" onClick={closeMobile}>Your Events</Link>
+              <Link to="/foryou#recommendedevents" onClick={closeMobile}>Recommended Events</Link>
+            </div>
+          </div>
+
+          {/* Events */}
+          <div className="dropdown">
+            <Link to="/events" className={location.pathname.startsWith("/events") ? "active" : ""}>
+              Events
+            </Link>
+            <div className="dropdown-menu">
+              <Link to="/events#upcoming" onClick={closeMobile}>Upcoming</Link>
+              <Link to="/events#anticipating" onClick={closeMobile}>Anticipating</Link>
+            </div>
+          </div>
+
+          {/* Clubs */}
+          <div className="dropdown">
+            <Link to="/clubs" className={location.pathname.startsWith("/clubs") ? "active" : ""}>
+              Clubs
+            </Link>
+            <div className="dropdown-menu">
+              <Link to="/clubs#yourclubs" onClick={closeMobile}>Your Clubs</Link>
+              <Link to="/clubs#recommendedclubs" onClick={closeMobile}>Recommended Clubs</Link>
+            </div>
+          </div>
+
+          <button onClick={() => { localStorage.clear(); window.location.href = "/"; }} className="logout">
+            Logout
+          </button>
+        </nav>
+
+        {/* Mobile Hamburger */}
+        <button onClick={() => setMobileOpen(!mobileOpen)} className="mobile-menu-btn">
+          {mobileOpen ? "✕" : "☰"}
         </button>
       </header>
 
-      <section>
-        <SectionTitle label="Summary" />
-        <p>
-          Interested in learning how the digital and physical world intersect
-          by exploring different aspects of computer science and computer engineering.
-        </p>
+      {/* Mobile Dropdown Menu */}
+      <nav className={`mobile-nav ${mobileOpen ? "open" : ""}`}>
+        <div className="mobile-dropdown">
+          <strong>For You</strong>
+          <Link to="/foryou#yourevents" onClick={closeMobile}>→ Your Events</Link>
+          <Link to="/foryou#recommendedevents" onClick={closeMobile}>→ Recommended Events</Link>
+        </div>
+        <div className="mobile-dropdown">
+          <strong>Events</strong>
+          <Link to="/events#upcoming" onClick={closeMobile}>→ Upcoming</Link>
+          <Link to="/events#anticipating" onClick={closeMobile}>→ Anticipating</Link>
+        </div>
+        <div className="mobile-dropdown">
+          <strong>Clubs</strong>
+          <Link to="/clubs#yourclubs" onClick={closeMobile}>→ Your Clubs</Link>
+          <Link to="/clubs#recommendedclubs" onClick={closeMobile}>→ Recommended Clubs</Link>
+        </div>
+        <button onClick={() => { localStorage.clear(); window.location.href = "/"; closeMobile(); }} className="logout">
+          Logout
+        </button>
+      </nav>
+      {/* ======= END OF HEADER ======= */}
+      <section id="yourevents">
+        <h2 className="section-title">Your Events</h2>
+        {yourEvents.map(renderEventCard)}
       </section>
-
-      <section>
-        <SectionTitle label="Events" />
-        {event.map((item) => (
-          <EventCard key={item.title} item={item} />
-        ))}
+      <section id="recommendedevents">
+        <h2 className="section-title">Recommended Events</h2>
+        {recommendedEvents.map(renderEventCard)}
       </section>
-
-      <section>
-        <SectionTitle label="Interests" />
-        <Interests items={interests} />
-      </section>
-
-      <section className="contact-panel">
-        <SectionTitle label="Contact" />
-        <p>
-          Email: <a href="mailto:zho00@aubmed.ac.cy">zho00@aubmed.ac.cy</a>
-        </p>
-        <p>
-          LinkedIn: <a href="https://linkedin.com/in/zeina-obeid">linkedin.com/in/...</a>
-        </p>
-      </section>
-    </main>
+    </>
   );
 }
