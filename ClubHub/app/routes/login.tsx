@@ -1,3 +1,4 @@
+// login.tsx
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
@@ -10,7 +11,6 @@ const users = [
 
 export default function Login() {
   const navigate = useNavigate();
-
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -25,93 +25,44 @@ export default function Login() {
       return;
     }
 
+    // Mock login, set localStorage for persisted "login"
+    localStorage.setItem("loggedIn", "true");
+    localStorage.setItem("isAdmin", user.username === "admin" ? "true" : "false");
+
     if (user.username === "admin") {
-      navigate("/admin"); // Redirect to admin page
+      navigate("/admin"); // Assume admin page exists, or create mock
     } else {
-      navigate("/foryou"); // Redirect to normal user page (create this route)
+      navigate("/foryou");
     }
   };
 
   return (
-    <div style={styles.container}>
-      <h1 style={styles.title}>Login</h1>
-
-      <div style={styles.form}>
-        <input
-          type="text"
-          placeholder="Username"
-          style={styles.input}
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          style={styles.input}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <button style={styles.button} onClick={handleLogin}>
-          Login
-        </button>
-        {error && <p style={{ color: "red" }}>{error}</p>}
-      </div>
-
-      <p style={styles.text}>
-        Don’t have an account?
-        <Link to="/signup" style={styles.link}> Sign Up</Link>
+    <div className="form-container">
+      <h1>Login</h1>
+      {error && <p className="form-error">{error}</p>}
+      <input
+        type="text"
+        placeholder="Username"
+        className="form-input"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+      />
+      <input
+        type="password"
+        placeholder="Password"
+        className="form-input"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      <button className="button" onClick={handleLogin}>
+        Login
+      </button>
+      <p>
+        <Link to="/signup">Don’t have an account? Sign Up</Link>
       </p>
-
-      <Link to="/" style={styles.back}>← Back</Link>
+      <p>
+        <Link to="/forgot">Forgot Password?</Link> {/* Mock link */}
+      </p>
     </div>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  container: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    minHeight: "100vh",
-    justifyContent: "center",
-    backgroundColor: "#f7f7f7",
-    padding: "1rem",
-  },
-  title: {
-    fontSize: "2rem",
-    marginBottom: "20px",
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "15px",
-    width: "250px",
-  },
-  input: {
-    padding: "12px",
-    border: "1px solid #ccc",
-    borderRadius: "8px",
-    fontSize: "1rem",
-  },
-  button: {
-    padding: "12px",
-    backgroundColor: "#007bff",
-    color: "white",
-    border: "none",
-    borderRadius: "8px",
-    cursor: "pointer",
-    fontWeight: 600,
-  },
-  text: {
-    marginTop: "20px",
-  },
-  link: {
-    color: "#007bff",
-    marginLeft: "5px",
-  },
-  back: {
-    marginTop: "10px",
-    color: "#555",
-    textDecoration: "none",
-  },
-};
