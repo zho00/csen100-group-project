@@ -35,7 +35,9 @@ export default function Signup() {
           onChange={(e) => setConfirm(e.target.value)}
         />
 
-        <button style={styles.button}>Sign Up</button>
+        <Link to="/login" style={styles.button}>
+        Sign Up
+        </Link>
       </div>
 
       <p style={styles.text}>
@@ -75,6 +77,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: "1rem",
   },
   button: {
+    textAlign: "center",
     padding: "12px",
     backgroundColor: "#28a745",
     color: "white",

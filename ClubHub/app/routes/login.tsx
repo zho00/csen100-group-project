@@ -1,9 +1,36 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
+// Simple data structure to store users
+const users = [
+  { username: "admin", password: "admin123" },
+  { username: "user1", password: "password1" },
+  { username: "user2", password: "password2" },
+];
+
 export default function Login() {
-  const [email, setEmail] = useState("");
+  const navigate = useNavigate();
+
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleLogin = () => {
+    const user = users.find(
+      (u) => u.username === username && u.password === password
+    );
+
+    if (!user) {
+      setError("Invalid username or password");
+      return;
+    }
+
+    if (user.username === "admin") {
+      navigate("/admin"); // Redirect to admin page
+    } else {
+      navigate("/foryou"); // Redirect to normal user page (create this route)
+    }
+  };
 
   return (
     <div style={styles.container}>
@@ -11,13 +38,12 @@ export default function Login() {
 
       <div style={styles.form}>
         <input
-          type="email"
-          placeholder="Email"
+          type="text"
+          placeholder="Username"
           style={styles.input}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
         />
-
         <input
           type="password"
           placeholder="Password"
@@ -25,8 +51,10 @@ export default function Login() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-
-        <button style={styles.button}>Login</button>
+        <button style={styles.button} onClick={handleLogin}>
+          Login
+        </button>
+        {error && <p style={{ color: "red" }}>{error}</p>}
       </div>
 
       <p style={styles.text}>
