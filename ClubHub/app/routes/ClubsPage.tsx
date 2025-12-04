@@ -69,6 +69,18 @@ export default function ClubsPage() {
                     <Link to="/clubs#recommendedclubs" onClick={closeMobile}>Recommended Clubs</Link>
                   </div>
                 </div>
+
+                <button
+                  onClick={() => {
+                    const newTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                    document.documentElement.setAttribute("data-theme", newTheme);
+                    localStorage.setItem("theme", newTheme);
+                  }}
+                  className="theme-toggle"
+                  style={{ background: "none", border: "none", fontSize: "1.4rem", cursor: "pointer" }}
+                >
+                  {document.documentElement.getAttribute("data-theme") === "dark" ? "Sun" : "Moon"}
+                </button>
       
                 <button onClick={() => { localStorage.clear(); window.location.href = "/"; }} className="logout">
                   Logout

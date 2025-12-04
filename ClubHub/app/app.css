@@ -21,6 +21,20 @@
   --transition-time: 0.3s ease;
 }
 
+[data-theme="dark"] {
+  --background-white: #0f0f1a;
+  --light-gray: #1a1a2e;
+  --text-dark: #e0e0e0;
+  --text-gray: #bbbbbb;
+  --border-gray: #333;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --card-bg: #1e1e2e;          /* new variable for cards */
+}
+
+[data-theme="dark"] .card {
+  background: #1e1e2e;
+}
+
 /* Reset */
 * {
   margin: 0;
