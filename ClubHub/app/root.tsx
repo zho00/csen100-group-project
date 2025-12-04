@@ -35,6 +35,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <body>
         {children}
         <ScrollRestoration />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              const saved = localStorage.getItem("theme") || "light";
+              document.documentElement.setAttribute("data-theme", saved);
+            `,
+          }}
+        />
         <Scripts />
       </body>
     </html>
