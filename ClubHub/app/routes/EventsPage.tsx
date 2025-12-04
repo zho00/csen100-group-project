@@ -1,11 +1,17 @@
 // app/routes/events.tsx
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router";
+import { globalSearchIndex } from "../data/searchIndex";
 
 export default function EventsPage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const closeMobile = () => setMobileOpen(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isDarkMode, setIsDarkMode] = useState(
+    document.documentElement.getAttribute("data-theme") === "dark"
+  );
 
   const upcomingEvents = [
     { name: "Spring Career Fair", club: "Career Center", date: "Mar 25 • 10AM–4PM", description: "200+ companies recruiting", img: "https://images.unsplash.com/photo-1542744173-8e7e5348f7e2?w=800&q=80" },
@@ -37,8 +43,23 @@ export default function EventsPage() {
   return (
     <>
       <header className="fixed-header">
-              <Link to="/foryou" className="logo" onClick={closeMobile}>ClubHub</Link>
+              <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                <Link to="/foryou" className="logo" onClick={closeMobile}>
+                  ClubHub
+                </Link>
       
+                {/* BEAUTIFUL SEARCH BUTTON NEXT TO LOGO */}
+                <button
+                  onClick={() => setSearchOpen(true)}
+                  className="search-btn"
+                  title="Search events & clubs"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                  </svg>
+                </button>
+              </div>
               <nav className="desktop-nav">
                 <div className="dropdown">
                   <Link to="/foryou" className={location.pathname.startsWith("/foryou") ? "active" : ""}>
@@ -68,19 +89,31 @@ export default function EventsPage() {
                     <Link to="/clubs#recommendedclubs" onClick={closeMobile}>Recommended Clubs</Link>
                   </div>
                 </div>
-
+      
                 <button
                   onClick={() => {
-                    const newTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-                    document.documentElement.setAttribute("data-theme", newTheme);
+                    const html = document.documentElement;
+                    const isDark = html.getAttribute("data-theme") === "dark";
+                    const newTheme = isDark ? "light" : "dark";
+                    html.setAttribute("data-theme", newTheme);
                     localStorage.setItem("theme", newTheme);
+                    // Force re-render by updating state (optional but clean)
+                    setIsDarkMode(!isDark);
                   }}
-                  className="theme-toggle"
-                  style={{ background: "none", border: "none", fontSize: "1.4rem", cursor: "pointer" }}
+                  className="theme-toggle-btn"
+                  title="Toggle dark mode"
                 >
-                  {document.documentElement.getAttribute("data-theme") === "dark" ? "Sun" : "Moon"}
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    {document.documentElement.getAttribute("data-theme") === "dark" ? (
+                      // SUN ICON (when in dark mode)
+                      <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+                    ) : (
+                      // MOON ICON (when in light mode)
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+                    )}
+                  </svg>
                 </button>
-
+      
                 <button onClick={() => { localStorage.clear(); window.location.href = "/"; }} className="logout">
                   Logout
                 </button>
@@ -90,6 +123,56 @@ export default function EventsPage() {
                 {mobileOpen ? "×" : "Menu"}
               </button>
             </header>
+      
+            {/* UNIVERSAL SEARCH OVERLAY — WORKS ON EVERY PAGE */}
+      {searchOpen && (
+        <div className="search-overlay open">
+          <button onClick={() => { setSearchOpen(false); setSearchQuery(""); }} className="close-search">
+            ×
+          </button>
+          
+          <input
+            type="text"
+            placeholder="Search events, clubs, people..."
+            autoFocus
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && setSearchOpen(false)}
+          />
+      
+          <div className="search-results">
+            {searchQuery.length > 1 && (
+              <>
+                {globalSearchIndex
+                  .filter(item =>
+                    item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    item.club?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    item.category?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    item.description?.toLowerCase().includes(searchQuery.toLowerCase())
+                  )
+                  .slice(0, 10)
+                  .map((result, i) => (
+                    <div key={i} className="search-result-item" onClick={() => setSearchOpen(false)}>
+                      <strong>{result.name}</strong>
+                      <small>
+                        {result.type === "event" ? "Event" : "Club"} • {result.club || result.category}
+                      </small>
+                    </div>
+                  ))}
+      
+                {globalSearchIndex.filter(item => 
+                    item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    item.club?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    item.description?.toLowerCase().includes(searchQuery.toLowerCase())).length === 0 && 
+                  <p style={{ color: "#ffaaaa", textAlign: "center", padding: "2rem" }}>
+                    No results found for "{searchQuery}"
+                  </p>
+                }
+              </>
+            )}
+          </div>
+        </div>
+      )}
       
             <nav className={`mobile-nav ${mobileOpen ? "open" : ""}`}>
               {/* mobile menu — unchanged */}
