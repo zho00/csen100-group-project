@@ -118,11 +118,6 @@ body {
   animation: fadeIn 0.5s ease;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 4px 15px var(--shadow-color);
-}
-
 .card-text {
   flex: 1;
 }
@@ -142,6 +137,58 @@ body {
   height: 150px;
   object-fit: cover;
   border-radius: 4px;
+}
+
+.card {
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(132, 1, 50, 0.22);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(132,1,50,0.04), rgba(132,1,50,0.12));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.card:hover::after { opacity: 1; }
+
+.card .join-btn {
+  position: absolute;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  padding: 0.75rem 1.5rem;
+  background: #840132;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.35s ease;
+  box-shadow: 0 6px 15px rgba(132,1,50,0.4);
+}
+
+.card:hover .join-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card .join-btn:hover {
+  background: #9c003c;
+  transform: translateY(-2px) !important;
 }
 
 /* Sections */
@@ -343,4 +390,24 @@ body {
   .desktop-nav { display: none; }
   .mobile-menu-btn { display: block; }
   main, section { padding-top: 90px !important; }
+}
+
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(132,1,50,0.88), rgba(132,1,50,0.95)), url('https://images.unsplash.com/photo-1517248135467-2c7ed3ed2f9f?q=80&w=2340') center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 2rem;
+}
+.hero h1 { font-size: 4.5rem; font-weight: 800; margin-bottom: 1rem; }
+.hero p { font-size: 1.6rem; max-width: 700px; margin-bottom: 3rem; opacity: 0.95; }
+
+.cards-grid {
+  display: grid;
+  gap: 1.8rem;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
 }
