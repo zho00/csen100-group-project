@@ -1,15 +1,16 @@
-// home.tsx
+
 import { Link } from "react-router";
 
-export default function Welcome() {
+export default function LandingPage() {
   return (
     <div className="hero">
-      <div className="hero-overlay" />
-      <h1>Discover Your Community</h1>
-      <p>Join clubs, RSVP to events, and never miss free pizza again.</p>
-      <div className="hero-buttons">
-        <Link to="/login" className="btn-primary">Get Started</Link>
-        <Link to="/clubs" className="btn-secondary">Browse Clubs</Link>
+      <div className="hero-content">
+        <h1>Discover Your<br />University Community</h1>
+        <p>Join clubs, RSVP to events, and never miss free food again.</p>
+        <div className="hero-buttons">
+          <Link to="/login" className="btn-primary">Login</Link>
+          <Link to="/signup" className="btn-secondary">Sign Up</Link>
+        </div>
       </div>
     </div>
   );
