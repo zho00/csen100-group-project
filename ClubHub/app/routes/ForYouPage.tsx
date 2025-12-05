@@ -1,5 +1,5 @@
 // app/routes/ForYouPage.tsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { globalSearchIndex } from "../data/searchIndex";
 
@@ -9,8 +9,13 @@ export default function ForYouPage() {
   const closeMobile = () => setMobileOpen(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [isDarkMode, setIsDarkMode] = useState(
-  document.documentElement.getAttribute("data-theme") === "dark"
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+useEffect(() => {
+  const theme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", theme);
+  setIsDarkMode(theme === "dark");
+}, []
 );
 
   // === REAL-LOOKING MOCK DATA ===
@@ -237,6 +242,20 @@ export default function ForYouPage() {
 
       <nav className={`mobile-nav ${mobileOpen ? "open" : ""}`}>
         {/* mobile menu — unchanged */}
+          <Link to="/foryou" onClick={closeMobile}>For You</Link>
+          <Link to="/events" onClick={closeMobile}>Events</Link>
+          <Link to="/clubs" onClick={closeMobile}>Clubs</Link>
+          
+          {/* ============= ADD THESE 2 BUTTONS TO MOBILE MENU ============= */}
+          {/* NEED HELP BUTTON (Mobile) */}
+          <Link to="/help" onClick={closeMobile} style={{ color: "#ffcccc", padding: "10px 0" }}>
+            Need Help?
+          </Link>
+          
+          {/* FIND A BUDDY BUTTON (Mobile) */}
+          <Link to="/friend" onClick={closeMobile} style={{ color: "#ffcccc", padding: "10px 0" }}>
+            Find a Buddy 👋
+          </Link>
       </nav>
 
       {/* === FIXED CONTENT THAT WILL NEVER BE HIDDEN === */}

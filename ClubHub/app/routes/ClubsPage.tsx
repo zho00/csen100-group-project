@@ -1,5 +1,5 @@
 // app/routes/clubs.tsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { globalSearchIndex } from "../data/searchIndex";
 
@@ -9,21 +9,26 @@ export default function ClubsPage() {
   const closeMobile = () => setMobileOpen(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [isDarkMode, setIsDarkMode] = useState(
-    document.documentElement.getAttribute("data-theme") === "dark"
-  );
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+// ADD THIS AFTER the useState declarations:
+useEffect(() => {
+  const theme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", theme);
+  setIsDarkMode(theme === "dark");
+}, []);
 
   const yourClubs = [
     { name: "Robotics Club", members: "127", category: "Engineering", img: "https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800&q=80" },
-    { name: "Photography Society", members: "89", category: "Arts", img: "https://images.unsplash.com/photo-1542038784456-1ea8e935155e?w=800&q=80" },
-    { name: "Debate Union", members: "64", category: "Academic", img: "https://images.unsplash.com/photo-1582213782179-2034a40f0a1a?w=800&q=80" },
+    { name: "Photography Society", members: "89", category: "Arts", img: "https://www.rewildingmag.com/how-and-why-to-photograph-butterflies/" },
+    { name: "Debate Union", members: "64", category: "Academic", img: "https://unsplash.com/s/photos/debate" },
   ];
 
   const recommendedClubs = [
     { name: "Women in STEM", members: "312", category: "Support", img: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&q=80" },
     { name: "Game Dev Society", members: "198", category: "Tech", img: "https://images.unsplash.com/photo-1556438064-2d7646166914?w=800&q=80" },
     { name: "Salsa Dancing", members: "156", category: "Culture", img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80" },
-    { name: "Entrepreneurship Hub", members: "243", category: "Business", img: "https://images.unsplash.com/photo-1559136555-9303b3202037?w=800&q=80" },
+    { name: "Entrepreneurship Hub", members: "243", category: "Business", img: "" },
     { name: "Environmental Action", members: "178", category: "Activism", img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80" },
     { name: "Anime & Manga Club", members: "221", category: "Culture", img: "https://images.unsplash.com/photo-1578662996442-48f60103fcbf?w=800&q=80" },
   ];
@@ -90,6 +95,61 @@ export default function ClubsPage() {
                     <Link to="/clubs#recommendedclubs" onClick={closeMobile}>Recommended Clubs</Link>
                   </div>
                 </div>
+
+                 <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                  {/* NEED HELP BUTTON - Red/maroon theme */}
+                  <Link 
+                    to="/help" 
+                    style={{
+                      color: "#ffcccc",
+                      textDecoration: "none",
+                      fontWeight: 600,
+                      fontSize: "1.1rem",
+                      padding: "8px 16px",
+                      borderRadius: "4px",
+                      border: "2px solid #ffcccc",
+                      transition: "all 0.3s ease",
+                      whiteSpace: "nowrap"
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = "#ffcccc";
+                      e.currentTarget.style.color = "#840132";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = "transparent";
+                      e.currentTarget.style.color = "#ffcccc";
+                    }}
+                  >
+                    Need Help?
+                  </Link>
+                  
+                  {/* FIND A BUDDY QUIZ BUTTON - Same red/maroon theme */}
+                  <Link 
+                    to="/friend" 
+                    style={{
+                      color: "#ffcccc",
+                      textDecoration: "none",
+                      fontWeight: 600,
+                      fontSize: "1.1rem",
+                      padding: "8px 16px",
+                      borderRadius: "4px",
+                      border: "2px solid #ffcccc",
+                      transition: "all 0.3s ease",
+                      whiteSpace: "nowrap",
+                      marginLeft: "5px"
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = "#ffcccc";
+                      e.currentTarget.style.color = "#840132";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = "transparent";
+                      e.currentTarget.style.color = "#ffcccc";
+                    }}
+                  >
+                    Find a Buddy 👋
+                  </Link>
+                </div>
       
                 <button
                   onClick={() => {
@@ -98,7 +158,6 @@ export default function ClubsPage() {
                     const newTheme = isDark ? "light" : "dark";
                     html.setAttribute("data-theme", newTheme);
                     localStorage.setItem("theme", newTheme);
-                    // Force re-render by updating state (optional but clean)
                     setIsDarkMode(!isDark);
                   }}
                   className="theme-toggle-btn"
@@ -106,10 +165,8 @@ export default function ClubsPage() {
                 >
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     {document.documentElement.getAttribute("data-theme") === "dark" ? (
-                      // SUN ICON (when in dark mode)
                       <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
                     ) : (
-                      // MOON ICON (when in light mode)
                       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
                     )}
                   </svg>
@@ -177,6 +234,20 @@ export default function ClubsPage() {
       
             <nav className={`mobile-nav ${mobileOpen ? "open" : ""}`}>
               {/* mobile menu — unchanged */}
+              <Link to="/foryou" onClick={closeMobile}>For You</Link>
+              <Link to="/events" onClick={closeMobile}>Events</Link>
+              <Link to="/clubs" onClick={closeMobile}>Clubs</Link>
+              
+              {/* ============= ADD THESE 2 BUTTONS TO MOBILE MENU ============= */}
+              {/* NEED HELP BUTTON (Mobile) */}
+              <Link to="/help" onClick={closeMobile} style={{ color: "#ffcccc", padding: "10px 0" }}>
+                Need Help?
+              </Link>
+              
+              {/* FIND A BUDDY BUTTON (Mobile) */}
+              <Link to="/friend" onClick={closeMobile} style={{ color: "#ffcccc", padding: "10px 0" }}>
+                Find a Buddy 👋
+              </Link>
             </nav>
 
       <main style={{ 

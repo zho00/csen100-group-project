@@ -13,4 +13,6 @@ import {
     route("foryou", "./routes/ForYouPage.tsx"),
     route("clubs", "./routes/ClubsPage.tsx"),
     route("events", "./routes/EventsPage.tsx"),
+    route("help", "./routes/HelpPage.tsx"),       
+    route("friend", "./routes/FriendPage.tsx"),   
   ] satisfies RouteConfig;

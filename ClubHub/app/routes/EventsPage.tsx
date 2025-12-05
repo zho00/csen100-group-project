@@ -1,5 +1,5 @@
 // app/routes/events.tsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { globalSearchIndex } from "../data/searchIndex";
 
@@ -9,9 +9,14 @@ export default function EventsPage() {
   const closeMobile = () => setMobileOpen(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [isDarkMode, setIsDarkMode] = useState(
-    document.documentElement.getAttribute("data-theme") === "dark"
-  );
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+useEffect(() => {
+  const theme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", theme);
+  setIsDarkMode(theme === "dark");
+}, []
+);
 
   const upcomingEvents = [
     { name: "Spring Career Fair", club: "Career Center", date: "Mar 25 • 10AM–4PM", description: "200+ companies recruiting", img: "https://images.unsplash.com/photo-1542744173-8e7e5348f7e2?w=800&q=80" },
@@ -176,6 +181,21 @@ export default function EventsPage() {
       
             <nav className={`mobile-nav ${mobileOpen ? "open" : ""}`}>
               {/* mobile menu — unchanged */}
+              <Link to="/foryou" onClick={closeMobile}>For You</Link>
+                <Link to="/events" onClick={closeMobile}>Events</Link>
+                <Link to="/clubs" onClick={closeMobile}>Clubs</Link>
+                
+                <Link to="/help" onClick={closeMobile} style={{ color: "#ffcccc", padding: "10px 0" }}>
+                  Need Help?
+                </Link>
+                
+                <Link to="/friend" onClick={closeMobile} style={{ color: "#ffcccc", padding: "10px 0" }}>
+                  Find a Buddy 👋
+                </Link>
+                
+                <button onClick={() => { localStorage.clear(); window.location.href = "/"; }} className="logout">
+                  Logout
+                </button>
             </nav>
 
       <main style={{ 
