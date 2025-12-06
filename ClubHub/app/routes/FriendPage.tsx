@@ -67,20 +67,20 @@ export default function FriendPage() {
 
   const campusBuddies: CampusBuddies = {
     academic: [
-      { name: "Qamar El Solh", major: "CSEN", bio: "likes to tutor", contact: "qha00@mail.com" },
-      { name: "Waleed Hameed", major: "CSEN", bio: "knows all study spots", contact: "advisor@mail.com" }
+      { name: "Qamar El Solh", major: "CSEN", bio: "likes to tutor", contact: "qha00@aubmed.ac.cy" },
+      { name: "Waleed Hameed", major: "CSEN", bio: "knows all study spots", contact: "alh00@aubmed.ac.cy" }
     ],
     social: [
-      { name: "Reina Hawilo", major: "Industrial Engineer", bio: "Social butterfly, knows everyone", contact: "rfh00@mail.com" },
-      { name: "Dania Akleek", major: "CSEN", bio: "Event planner, great networker", contact: "dta00@mail.com" }
+      { name: "Reina Hawilo", major: "Industrial Engineer", bio: "Social butterfly, knows everyone", contact: "rfh00@aubmed.ac.cy" },
+      { name: "Dania Akleek", major: "CSEN", bio: "Event planner, great networker", contact: "dta00@aubmed.ac.cy" }
     ],
     active: [
-      { name: "Omar", major: "Business", bio: "President of the running club", contact: "omar@mail.com" },
-      { name: "Clarisse", major: "Marketing/Business", bio: "Hiking guide, outdoor lover", contact: "clarisse@mail.com" }
+      { name: "Omar", major: "Business", bio: "President of the running club", contact: "omar@aubmed.ac.cy" },
+      { name: "Clarisse", major: "Marketing/Business", bio: "Hiking guide, outdoor lover", contact: "clarisse@aubmed.ac.cy" }
     ],
     creative: [
-      { name: "Jad", major: "PPE", bio: "Poet", contact: "jad@mail.com" },
-      { name: "Robin Sayegh", major: "CSEN", bio: "Band member, concert organizer", contact: "robin@mail.com" }
+      { name: "Jad", major: "PPE", bio: "Poet", contact: "idkhisemail@aubmed.ac.cy" },
+      { name: "Robin Sayegh", major: "CSEN", bio: "Band member, concert organizer", contact: "rrs@aubmed.ac.cy" }
     ]
   };
 
