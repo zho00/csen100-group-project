@@ -1,10 +1,10 @@
 export default function HelpPage() {
   const supportPerson = { 
-    name: "Alex Johnson", 
-    role: "Technical Support Lead",
-    email: "alex.johnson@clubhub.edu",
+    name: "Olaf Machul", 
+    role: "Is the IT team",
+    email: "olaf@clubhub.edu",
     phone: "(555) 123-4567",
-    linkedin: "https://www.linkedin.com/in/alexjohnson",
+    linkedin: "https://www.linkedin.com/in/olaf-machul/?originalSubdomain=cy",
     bio: "5+ years experience in student support systems. Specializes in helping students navigate campus resources and technical issues."
   };
 

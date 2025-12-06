@@ -156,6 +156,61 @@ useEffect(() => {
             </div>
           </div>
 
+          <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+            {/* NEED HELP BUTTON - Red/maroon theme */}
+            <Link 
+              to="/help" 
+              style={{
+                color: "#ffcccc",
+                textDecoration: "none",
+                fontWeight: 600,
+                fontSize: "1.1rem",
+                padding: "8px 16px",
+                borderRadius: "4px",
+                border: "2px solid #ffcccc",
+                transition: "all 0.3s ease",
+                whiteSpace: "nowrap"
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "#ffcccc";
+                e.currentTarget.style.color = "#840132";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.color = "#ffcccc";
+              }}
+            >
+              Need Help?
+            </Link>
+            
+            {/* FIND A BUDDY QUIZ BUTTON - Same red/maroon theme */}
+            <Link 
+              to="/friend" 
+              style={{
+                color: "#ffcccc",
+                textDecoration: "none",
+                fontWeight: 600,
+                fontSize: "1.1rem",
+                padding: "8px 16px",
+                borderRadius: "4px",
+                border: "2px solid #ffcccc",
+                transition: "all 0.3s ease",
+                whiteSpace: "nowrap",
+                marginLeft: "5px"
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "#ffcccc";
+                e.currentTarget.style.color = "#840132";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.color = "#ffcccc";
+              }}
+            >
+              Find a Buddy 👋
+            </Link>
+          </div>
+
     
           <button
             onClick={() => {
