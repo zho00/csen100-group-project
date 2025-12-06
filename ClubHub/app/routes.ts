@@ -5,10 +5,14 @@ import {
     layout,
     prefix,
   } from "@react-router/dev/routes";
-  
+
   export default [
     index("./routes/home.tsx"),
     route("login", "./routes/login.tsx"),
     route("signup", "./routes/signup.tsx"),
-    route("admin", "./routes/admin.tsx"),
+    route("foryou", "./routes/ForYouPage.tsx"),
+    route("clubs", "./routes/ClubsPage.tsx"),
+    route("events", "./routes/EventsPage.tsx"),
+    route("profile", "./routes/profile.tsx"),
+
   ] satisfies RouteConfig;
