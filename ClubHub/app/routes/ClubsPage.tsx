@@ -150,6 +150,8 @@ useEffect(() => {
                     Find a Buddy 👋
                   </Link>
                 </div>
+
+
       
                 <button
                   onClick={() => {
