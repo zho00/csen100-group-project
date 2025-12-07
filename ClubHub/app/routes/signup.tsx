@@ -1,101 +1,90 @@
-import { Link } from "react-router";
+// src/pages/Signup.tsx
+import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 
+const USERS_KEY = "clubhub_users";
+
 export default function Signup() {
-  const [email, setEmail] = useState("");
+  const navigate = useNavigate();
+
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSignup = () => {
+    setError("");
+
+    if (!username || !password || !confirm) {
+      setError("All fields are required");
+      return;
+    }
+
+    if (password !== confirm) {
+      setError("Passwords do not match");
+      return;
+    }
+
+    if (password.length < 4) {
+      setError("Password must be at least 4 characters");
+      return;
+    }
+
+    // Load existing users
+    const existingUsers = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+
+    // Check if username already exists
+    if (existingUsers.some((u: any) => u.username === username)) {
+      setError("Username already taken");
+      return;
+    }
+
+    // Save new user
+    const newUser = { username, password };
+    existingUsers.push(newUser);
+    localStorage.setItem(USERS_KEY, JSON.stringify(existingUsers));
+
+    // Redirect to login with success message
+    navigate("/login", { state: { justSignedUp: true } });
+  };
 
   return (
-    <div style={styles.container}>
-      <h1 style={styles.title}>Create Account</h1>
+    <div className="form-container">
+      <h1>Create Account</h1>
 
-      <div style={styles.form}>
-        <input
-          type="email"
-          placeholder="Email"
-          style={styles.input}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+      {error && <p className="form-error">{error}</p>}
 
-        <input
-          type="password"
-          placeholder="Password"
-          style={styles.input}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+      <input
+        type="text"
+        placeholder="Username"
+        className="form-input"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+      />
 
-        <input
-          type="password"
-          placeholder="Confirm Password"
-          style={styles.input}
-          value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
-        />
+      <input
+        type="password"
+        placeholder="Password"
+        className="form-input"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
 
-        <Link to="/login" style={styles.button}>
+      <input
+        type="password"
+        placeholder="Confirm Password"
+        className="form-input"
+        value={confirm}
+        onChange={(e) => setConfirm(e.target.value)}
+      />
+
+      <button className="button" onClick={handleSignup}>
         Sign Up
-        </Link>
-      </div>
+      </button>
 
-      <p style={styles.text}>
-        Already have an account?
-        <Link to="/login" style={styles.link}> Login</Link>
+      <p style={{ marginTop: "1rem" }}>
+        Already have an account? <Link to="/login">Login</Link>
       </p>
-
-      <Link to="/" style={styles.back}>← Back</Link>
     </div>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  container: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    minHeight: "100vh",
-    justifyContent: "center",
-    backgroundColor: "#f7f7f7",
-    padding: "1rem",
-  },
-  title: {
-    fontSize: "2rem",
-    marginBottom: "20px",
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "15px",
-    width: "250px",
-  },
-  input: {
-    padding: "12px",
-    border: "1px solid #ccc",
-    borderRadius: "8px",
-    fontSize: "1rem",
-  },
-  button: {
-    textAlign: "center",
-    padding: "12px",
-    backgroundColor: "#28a745",
-    color: "white",
-    border: "none",
-    borderRadius: "8px",
-    cursor: "pointer",
-    fontWeight: 600,
-  },
-  text: {
-    marginTop: "20px",
-  },
-  link: {
-    color: "#007bff",
-    marginLeft: "5px",
-  },
-  back: {
-    marginTop: "10px",
-    color: "#555",
-    textDecoration: "none",
-  },
-};

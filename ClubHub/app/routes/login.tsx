@@ -1,10 +1,9 @@
-// login.tsx
+// src/pages/Login.tsx
 import { Link, useLocation, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 
 const USERS_KEY = "clubhub_users";
 
-// Default demo users (kept from your original file)
 const defaultUsers = [
   { username: "admin", password: "admin123" },
   { username: "user1", password: "password1" },
@@ -16,7 +15,6 @@ function getUsers() {
 
   const stored = localStorage.getItem(USERS_KEY);
   if (!stored) {
-    // If nothing stored yet, seed localStorage with the defaults
     localStorage.setItem(USERS_KEY, JSON.stringify(defaultUsers));
     return defaultUsers;
   }
@@ -41,9 +39,8 @@ export default function Login() {
     const state = location.state as any;
     if (state?.justSignedUp) {
       setInfo("Account created successfully! You may now log in.");
-      if (typeof window !== "undefined") {
-        window.history.replaceState({}, document.title);
-      }
+      // Clear the state so it doesn't show again on refresh
+      window.history.replaceState({}, document.title);
     }
   }, [location.state]);
 
@@ -66,32 +63,24 @@ export default function Login() {
       return;
     }
 
-    // Just to be sure the click handler runs
-    console.log("Login success for", match.username);
+    localStorage.setItem(
+      "clubhub_current_user",
+      JSON.stringify({ username: match.username })
+    );
 
-    if (typeof window !== "undefined") {
-      localStorage.setItem(
-        "clubhub_current_user",
-        JSON.stringify({ username: match.username })
-      );
-    }
-
-    // ⬇️ IMPORTANT: go to an existing route.
-    // If your main page is "/", this is correct.
-    // If your main page is e.g. "/dashboard", change it here.
     navigate("/foryou");
   };
 
   return (
-    <div className="auth-container">
-      <h1 className="auth-title">Login</h1>
+    <div className="form-container">
+      <h1>Login</h1>
 
-      {info && <p className="text-green-600 text-sm mb-2">{info}</p>}
-      {error && <p className="text-red-500 text-sm mb-2">{error}</p>}
+      {info && <p style={{ color: "green", marginBottom: "1rem" }}>{info}</p>}
+      {error && <p className="form-error">{error}</p>}
 
       <input
         type="text"
-        placeholder="Enter username"
+        placeholder="Username"
         className="form-input"
         value={username}
         onChange={(e) => setUsername(e.target.value)}
@@ -99,7 +88,7 @@ export default function Login() {
 
       <input
         type="password"
-        placeholder="Enter password"
+        placeholder="Password"
         className="form-input"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
@@ -109,11 +98,11 @@ export default function Login() {
         Login
       </button>
 
-      <p className="mt-2 text-sm">
+      <p style={{ marginTop: "1rem" }}>
         <Link to="/signup">Don’t have an account? Sign Up</Link>
       </p>
 
-      <p className="mt-1 text-sm">
+      <p>
         <Link to="/forgot">Forgot Password?</Link>
       </p>
     </div>
