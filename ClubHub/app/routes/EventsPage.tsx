@@ -221,7 +221,19 @@ useEffect(() => {
                     )}
                   </svg>
                 </button>
-      
+                    <Link to="/profile" className="profile-icon" title="Profile">
+                                    <img
+                                      src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+                                      alt="Profile"
+                                      style={{
+                                        width: "32px",
+                                        height: "32px",
+                                        borderRadius: "50%",
+                                        objectFit: "cover",
+                                        cursor: "pointer"
+                                      }}
+                                    />
+                                  </Link>
                 <button onClick={() => { localStorage.clear(); window.location.href = "/"; }} className="logout">
                   Logout
                 </button>
