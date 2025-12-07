@@ -1,5 +1,5 @@
 // app/routes/ForYouPage.tsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { globalSearchIndex } from "../data/searchIndex";
 
@@ -9,8 +9,13 @@ export default function ForYouPage() {
   const closeMobile = () => setMobileOpen(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [isDarkMode, setIsDarkMode] = useState(
-  document.documentElement.getAttribute("data-theme") === "dark"
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+useEffect(() => {
+  const theme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", theme);
+  setIsDarkMode(theme === "dark");
+}, []
 );
 
   // === REAL-LOOKING MOCK DATA ===
@@ -151,6 +156,107 @@ export default function ForYouPage() {
             </div>
           </div>
 
+          <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+            {/* NEED HELP BUTTON - Red/maroon theme */}
+            <Link 
+              to="/help" 
+              style={{
+                color: "#ffcccc",
+                textDecoration: "none",
+                fontWeight: 600,
+                fontSize: "1.1rem",
+                padding: "8px 16px",
+                borderRadius: "4px",
+                border: "2px solid #ffcccc",
+                transition: "all 0.3s ease",
+                whiteSpace: "nowrap"
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "#ffcccc";
+                e.currentTarget.style.color = "#840132";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.color = "#ffcccc";
+              }}
+            >
+              Need Help?
+            </Link>
+            
+            {/* FIND A BUDDY QUIZ BUTTON - Same red/maroon theme */}
+            <Link 
+              to="/friend" 
+              style={{
+                color: "#ffcccc",
+                textDecoration: "none",
+                fontWeight: 600,
+                fontSize: "1.1rem",
+                padding: "8px 16px",
+                borderRadius: "4px",
+                border: "2px solid #ffcccc",
+                transition: "all 0.3s ease",
+                whiteSpace: "nowrap",
+                marginLeft: "5px"
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "#ffcccc";
+                e.currentTarget.style.color = "#840132";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.color = "#ffcccc";
+              }}
+            >
+              Find a Buddy 👋
+            </Link>
+          </div>
+          <div 
+            className="notification-bell"
+            onClick={() => alert(`You have 99 notifications!`)}
+            title="FYP Notifications"
+            style={{ 
+              marginLeft: "10px",
+              cursor: "pointer",
+              padding: "8px",
+              borderRadius: "50%",
+              transition: "background-color 0.3s",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center"
+            }}
+          >
+            <svg 
+              width="22" 
+              height="22" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              strokeWidth="2.5" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+            >
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span style={{
+              position: "absolute",
+              top: "5px",
+              right: "5px",
+              backgroundColor: "#ff5722",
+              color: "white",
+              borderRadius: "50%",
+              padding: "2px 6px",
+              fontSize: "12px",
+              fontWeight: "bold",
+              minWidth: "18px",
+              textAlign: "center",
+              boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+              transform: "translate(30%, -30%)"
+            }}>
+              99
+            </span>
+          </div>
+    
           <button
             onClick={() => {
               const html = document.documentElement;
@@ -174,7 +280,7 @@ export default function ForYouPage() {
               )}
             </svg>
           </button>
-              <Link to="/profile" className="profile-icon" title="Profile">
+          <Link to="/profile" className="profile-icon" title="Profile">
                               <img
                                 src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
                                 alt="Profile"
@@ -249,6 +355,20 @@ export default function ForYouPage() {
 
       <nav className={`mobile-nav ${mobileOpen ? "open" : ""}`}>
         {/* mobile menu — unchanged */}
+          <Link to="/foryou" onClick={closeMobile}>For You</Link>
+          <Link to="/events" onClick={closeMobile}>Events</Link>
+          <Link to="/clubs" onClick={closeMobile}>Clubs</Link>
+          
+          {/* ============= ADD THESE 2 BUTTONS TO MOBILE MENU ============= */}
+          {/* NEED HELP BUTTON (Mobile) */}
+          <Link to="/help" onClick={closeMobile} style={{ color: "#ffcccc", padding: "10px 0" }}>
+            Need Help?
+          </Link>
+          
+          {/* FIND A BUDDY BUTTON (Mobile) */}
+          <Link to="/friend" onClick={closeMobile} style={{ color: "#ffcccc", padding: "10px 0" }}>
+            Find a Buddy 👋
+          </Link>
       </nav>
 
       {/* === FIXED CONTENT THAT WILL NEVER BE HIDDEN === */}
