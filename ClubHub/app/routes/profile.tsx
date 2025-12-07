@@ -151,143 +151,199 @@ export default function ProfilePage() {
     <>
       {/* HEADER */}
       <header className="fixed-header">
-        <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-          <Link to="/foryou" className="logo" onClick={closeMobile}>
-            ClubHub
-          </Link>
-
-          <button
-            onClick={() => setSearchOpen(true)}
-            className="search-btn"
-            title="Search events & clubs"
-          >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.35-4.35" />
-            </svg>
-          </button>
-        </div>
-
-        <nav className="desktop-nav">
-          <div className="dropdown">
-            <Link
-              to="/foryou"
-              className={location.pathname.startsWith("/foryou") ? "active" : ""}
-            >
-              For You
-            </Link>
-            <div className="dropdown-menu">
-              <Link to="/foryou" onClick={closeMobile}>
-                Your Events
-              </Link>
-              <Link to="/foryou#recommendedevents" onClick={closeMobile}>
-                Recommended Events
-              </Link>
-            </div>
-          </div>
-
-          <div className="dropdown">
-            <Link
-              to="/events"
-              className={location.pathname.startsWith("/events") ? "active" : ""}
-            >
-              Events
-            </Link>
-            <div className="dropdown-menu">
-              <Link to="/events" onClick={closeMobile}>
-                Upcoming
-              </Link>
-              <Link to="/events#anticipating" onClick={closeMobile}>
-                Anticipating
-              </Link>
-            </div>
-          </div>
-
-          <div className="dropdown">
-            <Link
-              to="/clubs"
-              className={location.pathname.startsWith("/clubs") ? "active" : ""}
-            >
-              Clubs
-            </Link>
-            <div className="dropdown-menu">
-              <Link to="/clubs" onClick={closeMobile}>
-                Your Clubs
-              </Link>
-              <Link to="/clubs#recommendedclubs" onClick={closeMobile}>
-                Recommended Clubs
-              </Link>
-            </div>
-          </div>
-
-          {/* Theme toggle */}
-          <button
-            onClick={handleToggleTheme}
-            className="theme-toggle-btn"
-            title="Toggle dark mode"
-          >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {isDarkMode ? (
-                <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
-              ) : (
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
-              )}
-            </svg>
-          </button>
-
-          {/* Profile icon uses the current user's avatar */}
-          <Link to="/profile" className="profile-icon" title="Profile">
-            <img
-              src={profile.avatarUrl}
-              alt="Profile"
-              style={{
-                width: "32px",
-                height: "32px",
-                borderRadius: "50%",
-                objectFit: "cover",
-                cursor: "pointer",
-              }}
-            />
-          </Link>
-
-          <button
-            onClick={() => {
-              if (typeof window !== "undefined") {
-                window.localStorage.clear();
-                window.location.href = "/";
-              }
-            }}
-            className="logout"
-          >
-            Logout
-          </button>
-        </nav>
-
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="mobile-menu-btn"
-        >
-          {mobileOpen ? "×" : "Menu"}
-        </button>
-      </header>
+              <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                <Link to="/foryou" className="logo" onClick={closeMobile}>
+                  ClubHub
+                </Link>
+      
+                {/* BEAUTIFUL SEARCH BUTTON NEXT TO LOGO */}
+                <button
+                  onClick={() => setSearchOpen(true)}
+                  className="search-btn"
+                  title="Search events & clubs"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                  </svg>
+                </button>
+              </div>
+              <nav className="desktop-nav">
+                <div className="dropdown">
+                  <Link to="/foryou" className={location.pathname.startsWith("/foryou") ? "active" : ""}>
+                    For You
+                  </Link>
+                  <div className="dropdown-menu">
+                    <Link to="/foryou" onClick={closeMobile}>Your Events</Link>
+                    <Link to="/foryou#recommendedevents" onClick={closeMobile}>Recommended Events</Link>
+                  </div>
+                </div>
+                {/* Events & Clubs dropdowns — same as before */}
+                <div className="dropdown">
+                  <Link to="/events" className={location.pathname.startsWith("/events") ? "active" : ""}>
+                    Events
+                  </Link>
+                  <div className="dropdown-menu">
+                    <Link to="/events" onClick={closeMobile}>Upcoming</Link>
+                    <Link to="/events#anticipating" onClick={closeMobile}>Anticipating</Link>
+                  </div>
+                </div>
+                <div className="dropdown">
+                  <Link to="/clubs" className={location.pathname.startsWith("/clubs") ? "active" : ""}>
+                    Clubs
+                  </Link>
+                  <div className="dropdown-menu">
+                    <Link to="/clubs" onClick={closeMobile}>Your Clubs</Link>
+                    <Link to="/clubs#recommendedclubs" onClick={closeMobile}>Recommended Clubs</Link>
+                  </div>
+                </div>
+      
+                <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                  {/* NEED HELP BUTTON - Red/maroon theme */}
+                  <Link 
+                    to="/help" 
+                    style={{
+                      color: "#ffcccc",
+                      textDecoration: "none",
+                      fontWeight: 600,
+                      fontSize: "1.1rem",
+                      padding: "8px 16px",
+                      borderRadius: "4px",
+                      border: "2px solid #ffcccc",
+                      transition: "all 0.3s ease",
+                      whiteSpace: "nowrap"
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = "#ffcccc";
+                      e.currentTarget.style.color = "#840132";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = "transparent";
+                      e.currentTarget.style.color = "#ffcccc";
+                    }}
+                  >
+                    Need Help?
+                  </Link>
+                  
+                  {/* FIND A BUDDY QUIZ BUTTON - Same red/maroon theme */}
+                  <Link 
+                    to="/friend" 
+                    style={{
+                      color: "#ffcccc",
+                      textDecoration: "none",
+                      fontWeight: 600,
+                      fontSize: "1.1rem",
+                      padding: "8px 16px",
+                      borderRadius: "4px",
+                      border: "2px solid #ffcccc",
+                      transition: "all 0.3s ease",
+                      whiteSpace: "nowrap",
+                      marginLeft: "5px"
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = "#ffcccc";
+                      e.currentTarget.style.color = "#840132";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = "transparent";
+                      e.currentTarget.style.color = "#ffcccc";
+                    }}
+                  >
+                    Find a Buddy 👋
+                  </Link>
+                </div>
+                <div 
+                  className="notification-bell"
+                  onClick={() => alert(`You have 99 notifications!`)}
+                  title="FYP Notifications"
+                  style={{ 
+                    marginLeft: "10px",
+                    cursor: "pointer",
+                    padding: "8px",
+                    borderRadius: "50%",
+                    transition: "background-color 0.3s",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center"
+                  }}
+                >
+                  <svg 
+                    width="22" 
+                    height="22" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    strokeWidth="2.5" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                  >
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                  <span style={{
+                    position: "absolute",
+                    top: "5px",
+                    right: "5px",
+                    backgroundColor: "#ff5722",
+                    color: "white",
+                    borderRadius: "50%",
+                    padding: "2px 6px",
+                    fontSize: "12px",
+                    fontWeight: "bold",
+                    minWidth: "18px",
+                    textAlign: "center",
+                    boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+                    transform: "translate(30%, -30%)"
+                  }}>
+                    99
+                  </span>
+                </div>
+          
+                <button
+                  onClick={() => {
+                    const html = document.documentElement;
+                    const isDark = html.getAttribute("data-theme") === "dark";
+                    const newTheme = isDark ? "light" : "dark";
+                    html.setAttribute("data-theme", newTheme);
+                    localStorage.setItem("theme", newTheme);
+                    // Force re-render by updating state (optional but clean)
+                    setIsDarkMode(!isDark);
+                  }}
+                  className="theme-toggle-btn"
+                  title="Toggle dark mode"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    {document.documentElement.getAttribute("data-theme") === "dark" ? (
+                      // SUN ICON (when in dark mode)
+                      <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+                    ) : (
+                      // MOON ICON (when in light mode)
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+                    )}
+                  </svg>
+                </button>
+                <Link to="/profile" className="profile-icon" title="Profile">
+                                    <img
+                                      src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+                                      alt="Profile"
+                                      style={{
+                                        width: "32px",
+                                        height: "32px",
+                                        borderRadius: "50%",
+                                        objectFit: "cover",
+                                        cursor: "pointer"
+                                      }}
+                                    />
+                                  </Link>
+                <button onClick={() => { localStorage.clear(); window.location.href = "/"; }} className="logout">
+                  Logout
+                </button>
+              </nav>
+      
+              <button onClick={() => setMobileOpen(!mobileOpen)} className="mobile-menu-btn">
+                {mobileOpen ? "×" : "Menu"}
+              </button>
+            </header>
 
       {/* SEARCH OVERLAY */}
       {searchOpen && (
