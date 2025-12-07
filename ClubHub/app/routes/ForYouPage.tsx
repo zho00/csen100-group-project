@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { globalSearchIndex } from "../data/searchIndex";
+import Footer from "./footer";
 
 export default function ForYouPage() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -399,6 +400,7 @@ useEffect(() => {
           </div>
         </section>
       </main>
+      <Footer/>
     </>
   );
 }

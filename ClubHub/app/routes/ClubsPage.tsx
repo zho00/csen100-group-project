@@ -2,6 +2,8 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { globalSearchIndex } from "../data/searchIndex";
+import Footer from "./footer";
+
 
 export default function ClubsPage() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -335,6 +337,8 @@ useEffect(() => {
           <div className="cards-grid">{recommendedClubs.map(renderCard)}</div>
         </section>
       </main>
+            <Footer/>
+      
     </>
   );
 }
