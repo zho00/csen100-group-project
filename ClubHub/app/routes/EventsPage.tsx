@@ -21,15 +21,15 @@ useEffect(() => {
 );
 
   const upcomingEvents = [
-    { name: "Spring Career Fair", club: "Career Center", date: "Mar 25 • 10AM–4PM", description: "200+ companies recruiting", img: "https://images.unsplash.com/photo-1542744173-8e7e5348f7e2?w=800&q=80" },
-    { name: "Concert: Indie Night", club: "Music Society", date: "Mar 29 • 8PM", description: "Local bands + food trucks", img: "https://images.unsplash.com/photo-1540039156060-2bf4d7b1a5e6?w=800&q=80" },
+    { name: "Spring Career Fair", club: "Career Center", date: "Mar 25 • 10AM–4PM", description: "200+ companies recruiting", img: "https://miamioh.edu/centers-institutes/career-center/prepare/career-fairs/_images/26-scf_localist.jpg" },
+    { name: "Concert: Indie Night", club: "Music Society", date: "Mar 29 • 8PM", description: "Local bands + food trucks", img: "https://imgs.search.brave.com/E_6xRIIgXNiBlqKBifwbHuPLJPG8TYs654Zaa3PFGaM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvNTk5/OTUxODA3L3Bob3Rv/L2ZhbnMtd2F0Y2hp/bmctdGhlLWJhbmQt/cGxheWluZy1tdXNp/Yy5qcGc_cz02MTJ4/NjEyJnc9MCZrPTIw/JmM9RTRLSW8zV3Yw/d3R5ZVowb2pFd01U/WjQtbDhDV0RjMzVl/czJFMnNrb2JzND0" },
     { name: "Robotics Expo", club: "Robotics Club", date: "Apr 3 • 2PM–6PM", description: "Student-built robots in action", img: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=800&q=80" },
-    { name: "Mental Health Workshop", club: "Wellness Collective", date: "Apr 7 • 5PM", description: "Free therapy dogs + mindfulness", img: "https://images.unsplash.com/photo-1604883355226-1d36f6f6d2b9?w=800&q=80" },
+    { name: "Mental Health Workshop", club: "Wellness Collective", date: "Apr 7 • 5PM", description: "Free therapy dogs + mindfulness", img: "https://imgs.search.brave.com/3KHmxWN-kHnGPVm2GSJkE_kOrBB8qRjBCtLlBo4aGwE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/ZnJlZS1waG90by9w/ZW9wbGUtc2hhcmlu/Zy1mZWVsaW5ncy1l/bW90aW9ucy1ncm91/cC10aGVyYXB5LXNl/c3Npb25fMjMtMjE1/MTA3Mzk3NS5qcGc_/c2VtdD1haXNfaHli/cmlkJnc9NzQwJnE9/ODA" },
   ];
 
   const anticipatingEvents = [
-    { name: "TEDx University 2025", club: "TEDx Team", date: "May 10 • All Day", description: "Ideas worth spreading", img: "https://images.unsplash.com/photo-1540575467063-8d5e9e8df8e1?w=800&q=80" },
-    { name: "Cultural Food Festival", club: "International Students", date: "May 17 • 12PM–8PM", description: "30+ countries represented", img: "https://images.unsplash.com/photo-1517248135467-2c7ed3ed2f9f?w=800&q=80" },
+    { name: "TEDx University 2025", club: "TEDx Team", date: "May 10 • All Day", description: "Ideas worth spreading", img: "https://imgs.search.brave.com/5QltkmSdlXPf8Pr3sbsTOCIhoHi6VM6bh_dwVcuU6eA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90ZWR4/bGVpZGVudW5pdmVy/c2l0eS5vcmcvd3At/Y29udGVudC91cGxv/YWRzLzIwMjMvMDIv/dGVkeC13ZWJzaXRl/LW9uZS5qcGVnP3c9/MTAyNA" },
+    { name: "Cultural Food Festival", club: "International Students", date: "May 17 • 12PM–8PM", description: "30+ countries represented", img: "https://imgs.search.brave.com/_b1Ww9vj0JoaAkWlo-LO5sQbrKGVGcM79QT8LmYuzTY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zMy5h/bWF6b25hd3MuY29t/L3RodW1ibmFpbHMu/dGhlY3JpbXNvbi5j/b20vcGhvdG9zLzIw/MjQvMDMvMjYvMDEx/MDQ2XzEzNjk3NDYu/anBnLjE1MDB4MTAw/N19xOTVfY3JvcC1z/bWFydF91cHNjYWxl/LmpwZw" },
     { name: "End-of-Year Ball", club: "Student Union", date: "May 30 • 9PM", description: "Black tie • Live orchestra", img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80" },
   ];
 

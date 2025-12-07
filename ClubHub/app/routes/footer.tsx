@@ -105,7 +105,7 @@ export default function Footer() {
           opacity: 0.75,
         }}
       >
-        © {new Date().getFullYear()} ClubHub • Made with ❤️ for students
+        © {new Date().getFullYear()} ClubHub • Made with ❤️ by Adam, Qamar, and Zeina
       </div>
     </footer>
   );

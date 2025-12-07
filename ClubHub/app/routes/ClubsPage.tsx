@@ -20,19 +20,19 @@ useEffect(() => {
   setIsDarkMode(theme === "dark");
 }, []);
 
-  const yourClubs = [
+    const yourClubs = [
     { name: "Robotics Club", members: "127", category: "Engineering", img: "https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800&q=80" },
-    { name: "Photography Society", members: "89", category: "Arts", img: "https://www.rewildingmag.com/how-and-why-to-photograph-butterflies/" },
-    { name: "Debate Union", members: "64", category: "Academic", img: "https://unsplash.com/s/photos/debate" },
+    { name: "Photography Society", members: "89", category: "Arts", img: "https://imgs.search.brave.com/ojP9mf0O0SjNw9d45O-FqqOtvj7PyG_pWAVjSmi1goo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNDYv/ODk2Lzk4OS9zbWFs/bC93b21hbi13aXRo/LWEtY2FtZXJhLW9u/LWEtYmVhdXRpZnVs/LWJhY2tncm91bmQt/Zm9yLXdvcmxkZ3Jh/cGh5LWRheS1waG90/by5qcGc" },
+    { name: "Debate Union", members: "64", category: "Academic", img: "https://imgs.search.brave.com/5rVmUweVpDW0PI8jT269MvcqFPpEsVhhXmWXJJQEcEs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy9h/L2FlL1N0ZXBoZW5f/RnJ5X2F0X3RoZV9D/YW1icmlkZ2VfVW5p/b24uanBn" },
   ];
 
   const recommendedClubs = [
     { name: "Women in STEM", members: "312", category: "Support", img: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&q=80" },
     { name: "Game Dev Society", members: "198", category: "Tech", img: "https://images.unsplash.com/photo-1556438064-2d7646166914?w=800&q=80" },
     { name: "Salsa Dancing", members: "156", category: "Culture", img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80" },
-    { name: "Entrepreneurship Hub", members: "243", category: "Business", img: "" },
+    { name: "Entrepreneurship Hub", members: "243", category: "Business", img: "https://imgs.search.brave.com/Qeth4oQxxXTErm_StngLc_7A4SMSl2xEzeZM_-_h_Fo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9lbnRy/ZXByZW5ldXJzaGlw/LWNvbmNlcHQtc2lk/ZS12aWV3LXlvdW5n/LWJ1c2luZXNzbWFu/LXBvaW50aW5nLWNv/bmNyZXRlLXdhbGwt/cm9ja2V0LXNrZXRj/aC05NDA5ODMyOC5q/cGc" },
     { name: "Environmental Action", members: "178", category: "Activism", img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80" },
-    { name: "Anime & Manga Club", members: "221", category: "Culture", img: "https://images.unsplash.com/photo-1578662996442-48f60103fcbf?w=800&q=80" },
+    { name: "Anime & Manga Club", members: "221", category: "Culture", img: "https://imgs.search.brave.com/qggdlnEMroQnSj34OVnlVoc4RulFcrxDt5Y24z75Fig/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pMC53/cC5jb20vZDJqdjkw/MDNiZXc3YWcuY2xv/dWRmcm9udC5uZXQv/dXBsb2Fkcy9PbmUt/UGllY2UtTWFuZ2Eu/anBnP3NzbD0x" },
   ];
 
   const renderCard = (c: any) => (

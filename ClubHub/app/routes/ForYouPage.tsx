@@ -26,7 +26,7 @@ useEffect(() => {
       club: "Artificial Intelligence Society",
       date: "Tomorrow • 6:30 PM",
       description: "Guest speaker from Google + free Domino's!",
-      img: "https://images.unsplash.com/photo-1634942537034-2531766767d1?w=800&q=80",
+      img: "https://t4.ftcdn.net/jpg/03/52/61/15/360_F_352611545_om56lyQj9acd68Z0XbavMHlxf7vWs5sX.jpg",
     },
     {
       name: "Hackathon 2025 Kickoff",
@@ -88,6 +88,7 @@ useEffect(() => {
       img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80",
     },
   ];
+
 
   const renderEventCard = (e: any) => (
     <div className="card" key={e.name}>
