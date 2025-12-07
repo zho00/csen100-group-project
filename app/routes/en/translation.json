@@ -1,0 +1,144 @@
+{
+    "common": {
+      "login": "Login",
+      "signup": "Sign Up",
+      "logout": "Logout",
+      "welcome": "Welcome",
+      "home": "Home",
+      "profile": "Profile",
+      "search": "Search",
+      "loading": "Loading...",
+      "error": "Error",
+      "success": "Success",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "edit": "Edit",
+      "back": "Back",
+      "next": "Next",
+      "submit": "Submit",
+      "confirm": "Confirm",
+      "close": "Close"
+    },
+    
+    "auth": {
+      "username": "Username",
+      "password": "Password",
+      "email": "Email",
+      "confirmPassword": "Confirm Password",
+      "forgotPassword": "Forgot Password?",
+      "createAccount": "Create Account",
+      "alreadyHaveAccount": "Already have an account?",
+      "dontHaveAccount": "Don't have an account?",
+      "invalidCredentials": "Invalid username or password",
+      "passwordsNoMatch": "Passwords do not match"
+    },
+    
+    "navigation": {
+      "clubHub": "ClubHub",
+      "forYou": "For You",
+      "events": "Events",
+      "clubs": "Clubs",
+      "help": "Need Help?",
+      "buddy": "Find a Buddy 👋",
+      "notifications": "Notifications",
+      "yourEvents": "Your Events",
+      "recommendedEvents": "Recommended Events",
+      "upcomingEvents": "Upcoming Events",
+      "anticipatingEvents": "Most Anticipated",
+      "yourClubs": "Your Clubs",
+      "recommendedClubs": "Recommended Clubs"
+    },
+    
+    "home": {
+      "title": "Discover Your University Community",
+      "subtitle": "Join clubs, RSVP to events, and never miss free food again."
+    },
+    
+    "buddyQuiz": {
+      "title": "Find Your Campus Buddy",
+      "description": "Take this quick quiz to match with the perfect campus guide for you!",
+      "question": "Question",
+      "of": "of",
+      "complete": "Complete",
+      "previous": "← Previous",
+      "perfectMatch": "Perfect Match Found!",
+      "matches": "Your Campus Buddy Matches:",
+      "contact": "Contact",
+      "major": "Major",
+      "retakeQuiz": "Retake Quiz",
+      "browseClubs": "Browse All Clubs",
+      "howItWorks": "How It Works:",
+      "step1": "Answer 3 simple questions about your preferences",
+      "step2": "Get matched with campus buddies who share your interests",
+      "step3": "Contact them directly to arrange a campus tour",
+      "step4": "Make a new friend and get settled in!"
+    },
+    
+    "questions": {
+      "q1": "What are you most excited to explore on campus?",
+      "q2": "How do you prefer to spend free time?",
+      "q3": "What kind of support would help you most?"
+    },
+    
+    "options": {
+      "academicBuildings": "Academic buildings & libraries",
+      "socialSpots": "Social spots & hangout areas",
+      "sportsFacilities": "Sports facilities & gym",
+      "artSpaces": "Art & culture spaces",
+      "studyProjects": "Studying or working on projects",
+      "hangFriends": "Hanging out with friends",
+      "sportsOutdoor": "Sports or outdoor activities",
+      "creativeHobbies": "Creative hobbies (art, music, etc.)",
+      "academicGuidance": "Academic guidance & study tips",
+      "socialConnections": "Social connections & making friends",
+      "fitnessBuddies": "Finding fitness buddies",
+      "creativeClubs": "Exploring creative clubs/events"
+    },
+    
+    "clubs": {
+      "joinClub": "Join Club",
+      "members": "members",
+      "noClubs": "You haven't joined any clubs yet!",
+      "noClubsRecommended": "No clubs found"
+    },
+    
+    "events": {
+      "rsvp": "RSVP",
+      "noEvents": "You haven't RSVP'd to any events yet!",
+      "members": "members",
+      "category": "category"
+    },
+    
+    "help": {
+      "title": "Need Help?",
+      "contactSupport": "Contact Support",
+      "email": "Email",
+      "phone": "Phone",
+      "supportContact": "Your Support Contact",
+      "role": "Is the IT team",
+      "viewLinkedIn": "Click to view LinkedIn profile"
+    },
+    
+    "notifications": {
+      "newNotifications": "You have {{count}} new notifications!",
+      "eventNotifications": "You have {{count}} new event notifications!"
+    },
+    
+    "theme": {
+      "darkMode": "Dark Mode",
+      "lightMode": "Light Mode"
+    },
+    
+    "search": {
+      "placeholder": "Search events, clubs, people...",
+      "noResults": "No results found for \"{{query}}\"",
+      "event": "Event",
+      "club": "Club"
+    },
+    
+    "alerts": {
+      "joinedClub": "Joined {{clubName}}!",
+      "rsvpedEvent": "RSVP'd to {{eventName}}!"
+    }
+  }

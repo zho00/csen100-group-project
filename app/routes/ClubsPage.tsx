@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { globalSearchIndex } from "../data/searchIndex";
+import { useTranslation } from 'react-i18next';
 
 export default function ClubsPage() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -10,13 +11,13 @@ export default function ClubsPage() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const { i18n } = useTranslation();
 
-// ADD THIS AFTER the useState declarations:
-useEffect(() => {
-  const theme = localStorage.getItem("theme") || "light";
-  document.documentElement.setAttribute("data-theme", theme);
-  setIsDarkMode(theme === "dark");
-}, []);
+  useEffect(() => {
+    const theme = localStorage.getItem("theme") || "light";
+    document.documentElement.setAttribute("data-theme", theme);
+    setIsDarkMode(theme === "dark");
+  }, []);
 
   const yourClubs = [
     { name: "Robotics Club", members: "127", category: "Engineering", img: "https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800&q=80" },
@@ -54,7 +55,6 @@ useEffect(() => {
                   ClubHub
                 </Link>
       
-                {/* BEAUTIFUL SEARCH BUTTON NEXT TO LOGO */}
                 <button
                   onClick={() => setSearchOpen(true)}
                   className="search-btn"
@@ -76,7 +76,6 @@ useEffect(() => {
                     <Link to="/foryou#recommendedevents" onClick={closeMobile}>Recommended Events</Link>
                   </div>
                 </div>
-                {/* Events & Clubs dropdowns — same as before */}
                 <div className="dropdown">
                   <Link to="/events" className={location.pathname.startsWith("/events") ? "active" : ""}>
                     Events
@@ -97,7 +96,6 @@ useEffect(() => {
                 </div>
 
                  <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                  {/* NEED HELP BUTTON - Red/maroon theme */}
                   <Link 
                     to="/help" 
                     style={{
@@ -123,7 +121,6 @@ useEffect(() => {
                     Need Help?
                   </Link>
                   
-                  {/* FIND A BUDDY QUIZ BUTTON - Same red/maroon theme */}
                   <Link 
                     to="/friend" 
                     style={{
@@ -151,8 +148,53 @@ useEffect(() => {
                   </Link>
                 </div>
 
+                <div 
+                  className="notification-bell"
+                  onClick={() => alert(`You have 2 new event notifications!`)}
+                  title="Event Notifications"
+                  style={{ 
+                    marginLeft: "10px",
+                    cursor: "pointer",
+                    padding: "8px",
+                    borderRadius: "50%",
+                    transition: "background-color 0.3s",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center"
+                  }}
+                >
+                  <svg 
+                    width="22" 
+                    height="22" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    strokeWidth="2.5" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                  >
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                  <span style={{
+                    position: "absolute",
+                    top: "5px",
+                    right: "5px",
+                    backgroundColor: "#ff5722",
+                    color: "white",
+                    borderRadius: "50%",
+                    padding: "2px 6px",
+                    fontSize: "12px",
+                    fontWeight: "bold",
+                    minWidth: "18px",
+                    textAlign: "center",
+                    boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+                    transform: "translate(30%, -30%)"
+                  }}>
+                    9
+                  </span>
+                </div>
 
-      
                 <button
                   onClick={() => {
                     const html = document.documentElement;
@@ -173,6 +215,54 @@ useEffect(() => {
                     )}
                   </svg>
                 </button>
+
+                <div style={{ display: 'flex', gap: '5px', alignItems: 'center', marginLeft: '10px' }}>
+                  <button 
+                    onClick={() => i18n.changeLanguage('en')}
+                    style={{
+                      padding: '5px 10px',
+                      background: i18n.language === 'en' ? '#840132' : 'transparent',
+                      color: i18n.language === 'en' ? 'white' : '#840132',
+                      border: '1px solid #840132',
+                      borderRadius: '4px',
+                      cursor: 'pointer',
+                      fontSize: '0.9rem',
+                      fontWeight: '600'
+                    }}
+                  >
+                    EN
+                  </button>
+                  <button 
+                    onClick={() => i18n.changeLanguage('ar')}
+                    style={{
+                      padding: '5px 10px',
+                      background: i18n.language === 'ar' ? '#840132' : 'transparent',
+                      color: i18n.language === 'ar' ? 'white' : '#840132',
+                      border: '1px solid #840132',
+                      borderRadius: '4px',
+                      cursor: 'pointer',
+                      fontSize: '0.9rem',
+                      fontWeight: '600'
+                    }}
+                  >
+                    عربي
+                  </button>
+                  <button 
+                    onClick={() => i18n.changeLanguage('gr')}
+                    style={{
+                      padding: '5px 10px',
+                      background: i18n.language === 'gr' ? '#840132' : 'transparent',
+                      color: i18n.language === 'gr' ? 'white' : '#840132',
+                      border: '1px solid #840132',
+                      borderRadius: '4px',
+                      cursor: 'pointer',
+                      fontSize: '0.9rem',
+                      fontWeight: '600'
+                    }}
+                  >
+                    ΕΛ
+                  </button>
+                </div>
       
                 <button onClick={() => { localStorage.clear(); window.location.href = "/"; }} className="logout">
                   Logout
@@ -184,8 +274,7 @@ useEffect(() => {
               </button>
             </header>
       
-            {/* UNIVERSAL SEARCH OVERLAY — WORKS ON EVERY PAGE */}
-      {searchOpen && (
+            {searchOpen && (
         <div className="search-overlay open">
           <button onClick={() => { setSearchOpen(false); setSearchQuery(""); }} className="close-search">
             ×
@@ -235,25 +324,21 @@ useEffect(() => {
       )}
       
             <nav className={`mobile-nav ${mobileOpen ? "open" : ""}`}>
-              {/* mobile menu — unchanged */}
               <Link to="/foryou" onClick={closeMobile}>For You</Link>
               <Link to="/events" onClick={closeMobile}>Events</Link>
               <Link to="/clubs" onClick={closeMobile}>Clubs</Link>
               
-              {/* ============= ADD THESE 2 BUTTONS TO MOBILE MENU ============= */}
-              {/* NEED HELP BUTTON (Mobile) */}
               <Link to="/help" onClick={closeMobile} style={{ color: "#ffcccc", padding: "10px 0" }}>
                 Need Help?
               </Link>
               
-              {/* FIND A BUDDY BUTTON (Mobile) */}
               <Link to="/friend" onClick={closeMobile} style={{ color: "#ffcccc", padding: "10px 0" }}>
                 Find a Buddy 👋
               </Link>
             </nav>
 
       <main style={{ 
-        paddingTop: "120px",     // This is the key — same as Events page
+        paddingTop: "120px",
         maxWidth: "1200px", 
         margin: "0 auto", 
         paddingLeft: "1rem",
